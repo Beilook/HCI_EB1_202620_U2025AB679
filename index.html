@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Marketplace Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- PANTALLA 1 · Segmento 1: Profesionales con poco tiempo que compran desde el móvil -->
+<p class="frame-label">Pantalla 1 · Segmento 1 – Profesionales con poco tiempo</p>
+<div class="app">
+  <div class="statusbar"><span>Claro</span><span>23:00 &nbsp;ᛒ &nbsp;▮</span></div>
+  <header class="topbar">
+    <button class="icon-btn" aria-label="Menú" data-soon>☰</button>
+    <span class="brand">Marketplace <span>Conecta</span></span>
+    <div>
+      <button class="icon-btn" id="fontBtn" aria-label="Aumentar tamaño de texto" aria-pressed="false">A+</button>
+      <button class="icon-btn" aria-label="Notificaciones" data-soon>🔔</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- IA: búsqueda conversacional (texto o voz) -->
+    <section class="section" aria-labelledby="t-search">
+      <h2 id="t-search">¿Qué necesitas hoy? <span class="ai-badge">✨ Búsqueda con IA</span></h2>
+      <form class="search" id="searchForm" role="search">
+        <label for="q" class="sr-only">Describe lo que buscas</label>
+        <input id="q" type="search" placeholder="Ej.: audífonos para correr, menos de 200, para mañana" autocomplete="off">
+        <button type="button" class="icon-btn" id="micBtn" aria-label="Buscar por voz" style="color:var(--primary)">🎤</button>
+        <button type="submit" class="btn btn-accent btn-sm">Buscar</button>
+      </form>
+      <div id="aiResult" class="hidden" aria-live="polite">
+        <p class="ai-note"><strong>La IA entendió estos filtros</strong> (toca × para quitar uno):</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <p class="ai-note">Simulación de IA: convierte tu frase en filtros que puedes revisar y editar.</p>
+    </section>
+
+    <!-- Visibilidad del estado del pedido -->
+    <section class="section" aria-labelledby="t-order">
+      <h2 id="t-order">📦 Tu pedido llega HOY <a href="#" class="btn-link" data-soon>Ver estado</a></h2>
+      <div class="steps" aria-hidden="true">
+        <span class="dot"></span><span class="line"></span>
+        <span class="dot"></span><span class="line pending"></span>
+        <span class="dot pending"></span>
+      </div>
+      <div class="step-labels"><span>Confirmado</span><span>En camino</span><span>Entregado</span></div>
+      <p class="ai-note">Entrega estimada: hoy entre 3:00 p. m. y 6:00 p. m.</p>
+    </section>
+
+    <!-- Reconocer antes que recordar -->
+    <section class="section" aria-labelledby="t-again">
+      <h2 id="t-again">Volver a comprar <a href="#" class="btn-link" data-soon>Ver todo</a></h2>
+      <div class="carousel">
+        <div class="mini"><div class="thumb">☕</div>Café 250 g<br><strong>S/ 24</strong></div>
+        <div class="mini"><div class="thumb">🔋</div>Cargador<br><strong>S/ 59</strong></div>
+        <div class="mini"><div class="thumb">🧴</div>Bloqueador<br><strong>S/ 45</strong></div>
+        <div class="mini"><div class="thumb">🖊️</div>Lapiceros<br><strong>S/ 12</strong></div>
+      </div>
+    </section>
+
+    <!-- IA: recomendaciones explicables y descartables -->
+    <section class="section" aria-labelledby="t-rec">
+      <h2 id="t-rec"><span id="recTitle">Recomendado para ti</span> <span class="ai-badge" id="recBadge">✨ IA</span></h2>
+      <div class="grid" id="recGrid">
+        <article class="card">
+          <div class="thumb">🎧</div>
+          <h3>Audífonos deportivos</h3>
+          <p class="price">S/ 189 <small>Total con envío (S/ 9)</small></p>
+          <button class="btn-link why-btn" aria-expanded="false">¿Por qué lo veo?</button>
+          <p class="why hidden">Porque buscaste artículos para correr.</p>
+          <button class="btn btn-accent btn-sm add-btn" data-name="Audífonos deportivos">Añadir</button>
+          <button class="btn-link dismiss-btn">No me interesa</button>
+        </article>
+        <article class="card">
+          <div class="thumb">⌚</div>
+          <h3>Reloj deportivo</h3>
+          <p class="price">S/ 240 <small>Total con envío gratis</small></p>
+          <button class="btn-link why-btn" aria-expanded="false">¿Por qué lo veo?</button>
+          <p class="why hidden">Se compra junto con audífonos deportivos.</p>
+          <button class="btn btn-accent btn-sm add-btn" data-name="Reloj deportivo">Añadir</button>
+          <button class="btn-link dismiss-btn">No me interesa</button>
+        </article>
+        <article class="card">
+          <div class="thumb">💻</div>
+          <h3>Laptops 14"</h3>
+          <p class="price">Desde S/ 2,300 <small>Total con envío</small></p>
+          <button class="btn-link why-btn" aria-expanded="false">¿Por qué lo veo?</button>
+          <p class="why hidden">Visitaste laptops esta semana.</p>
+          <a class="btn btn-outline btn-sm" href="comparar.html">Comparar modelos</a>
+          <button class="btn-link dismiss-btn">No me interesa</button>
+        </article>
+        <article class="card">
+          <div class="thumb">👟</div>
+          <h3>Zapatillas running</h3>
+          <p class="price">S/ 279 <small>Total con envío (S/ 9)</small></p>
+          <button class="btn-link why-btn" aria-expanded="false">¿Por qué lo veo?</button>
+          <p class="why hidden">Porque buscaste artículos para correr.</p>
+          <button class="btn btn-accent btn-sm add-btn" data-name="Zapatillas running">Añadir</button>
+          <button class="btn-link dismiss-btn">No me interesa</button>
+        </article>
+      </div>
+      <button class="btn-link" id="personalBtn" aria-pressed="true">Desactivar personalización</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a href="index.html" aria-current="page"><span class="ico">🏠</span>Inicio</a>
+    <a href="comparar.html"><span class="ico">⚖️</span>Comparar</a>
+    <a href="pago.html"><span class="ico">🛒</span><span>Carrito <span class="badge-count" id="cartCount">0</span></span></a>
+    <a href="#" data-soon><span class="ico">📦</span>Pedidos</a>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Deshacer</button></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

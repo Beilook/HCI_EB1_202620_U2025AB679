@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparar | Marketplace Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- PANTALLA 2 · Segmento 2: Compradores analíticos (productos tecnológicos) -->
+<p class="frame-label">Pantalla 2 · Segmento 2 – Compradores analíticos</p>
+<div class="app">
+  <div class="statusbar"><span>Claro</span><span>23:00 &nbsp;ᛒ &nbsp;▮</span></div>
+  <header class="topbar">
+    <a href="index.html" class="icon-btn" aria-label="Volver al inicio">←</a>
+    <span class="topbar-title">Comparar laptops (3)</span>
+    <button class="icon-btn" id="fontBtn" aria-label="Aumentar tamaño de texto" aria-pressed="false">A+</button>
+  </header>
+
+  <main>
+    <!-- Comparador lado a lado con costo total -->
+    <section class="section" aria-labelledby="t-comp">
+      <h2 id="t-comp">Comparación lado a lado
+        <label class="diff-toggle"><input type="checkbox" id="diffToggle" checked> Resaltar mejores</label>
+      </h2>
+      <div class="table-wrap">
+        <table class="compare show-diff" id="compareTable">
+          <caption class="sr-only">Comparación de tres laptops</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Característica</span></th>
+              <th scope="col"><div class="thumb">💻</div>Modelo A<span class="verified">✓ Vendedor verificado</span></th>
+              <th scope="col"><div class="thumb">💻</div>Modelo B<span class="verified">✓ Vendedor verificado</span></th>
+              <th scope="col"><div class="thumb">💻</div>Modelo C<span class="verified" style="color:var(--muted)">Vendedor nuevo</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Precio total (con envío)</th><td>S/ 2,450</td><td>S/ 2,690</td><td data-best>S/ 2,300</td></tr>
+            <tr><th scope="row">Procesador</th><td>Core i5 13.ª</td><td data-best>Core i7 13.ª</td><td>Ryzen 5</td></tr>
+            <tr><th scope="row">Memoria RAM</th><td data-best>16 GB</td><td data-best>16 GB</td><td>8 GB</td></tr>
+            <tr><th scope="row">Almacenamiento</th><td>512 GB</td><td data-best>1 TB</td><td>256 GB</td></tr>
+            <tr><th scope="row">Batería</th><td>10 h</td><td>8 h</td><td data-best>12 h</td></tr>
+            <tr><th scope="row">Garantía</th><td data-best>2 años</td><td>1 año</td><td>1 año</td></tr>
+            <tr><th scope="row">Devolución</th><td data-best>30 días</td><td>15 días</td><td data-best>30 días</td></tr>
+            <tr><th scope="row">Disponibilidad</th><td>En stock</td><td>Quedan 2</td><td>En stock</td></tr>
+            <tr><th scope="row">Entrega</th><td data-best>Mañana</td><td>3 días</td><td data-best>Mañana</td></tr>
+            <tr><th scope="row">Calificación</th><td data-best>4.6 ★ (248)</td><td>4.2 ★ (95)</td><td>4.4 ★ (130)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- IA: resumen de reseñas con fuente verificable -->
+    <section class="section" aria-labelledby="t-ai">
+      <h2 id="t-ai">Resumen de reseñas <span class="ai-badge" id="aiCount">✨ Generado por IA · 248 reseñas</span></h2>
+      <div class="tabs" role="tablist" aria-label="Elegir modelo">
+        <button class="tab" role="tab" data-m="A" aria-selected="true">Modelo A</button>
+        <button class="tab" role="tab" data-m="B" aria-selected="false">Modelo B</button>
+        <button class="tab" role="tab" data-m="C" aria-selected="false">Modelo C</button>
+      </div>
+      <ul class="pros" id="pros"></ul>
+      <ul class="cons" id="cons"></ul>
+      <div class="row" style="margin-top:6px">
+        <button class="btn-link" id="reviewsBtn" aria-expanded="false" aria-controls="reviews">Ver reseñas originales</button>
+        <button class="btn-link" id="reportBtn">Reportar resumen incorrecto</button>
+      </div>
+      <div class="reviews hidden" id="reviews"></div>
+      <p class="ai-note">Simulación de IA: el resumen enlaza a reseñas de compras verificadas para que puedas comprobarlo.</p>
+    </section>
+
+    <!-- Historial de precios: oferta real vs. engañosa -->
+    <section class="section" aria-labelledby="t-price">
+      <h2 id="t-price">Historial de precio (90 días)</h2>
+      <svg class="chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-labelledby="priceTag">
+        <polyline id="priceLine" fill="none" stroke="#1E3A8A" stroke-width="3" points=""></polyline>
+      </svg>
+      <span class="price-tag" id="priceTag"></span>
+    </section>
+
+    <section class="section" aria-labelledby="t-buy">
+      <h2 id="t-buy">Elegir y continuar</h2>
+      <div class="actions-row">
+        <a class="btn btn-accent choose" href="pago.html?m=A">Elegir A</a>
+        <a class="btn btn-accent choose" href="pago.html?m=B">Elegir B</a>
+        <a class="btn btn-accent choose" href="pago.html?m=C">Elegir C</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="ico">🏠</span>Inicio</a>
+    <a href="comparar.html" aria-current="page"><span class="ico">⚖️</span>Comparar</a>
+    <a href="pago.html"><span class="ico">🛒</span><span>Carrito <span class="badge-count" id="cartCount">0</span></span></a>
+    <a href="#" data-soon><span class="ico">📦</span>Pedidos</a>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Deshacer</button></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

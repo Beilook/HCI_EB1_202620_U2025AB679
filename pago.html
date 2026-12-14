@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago guiado | Marketplace Conecta</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- PANTALLA 3 · Segmento 3: Adultos mayores y usuarios con poca experiencia tecnológica -->
+<p class="frame-label">Pantalla 3 · Segmento 3 – Adultos mayores / poca experiencia</p>
+<div class="app">
+  <div class="statusbar"><span>Claro</span><span>23:00 &nbsp;ᛒ &nbsp;▮</span></div>
+  <header class="topbar">
+    <a href="comparar.html" class="icon-btn" aria-label="Volver">← </a>
+    <span class="topbar-title">Pago seguro 🔒</span>
+    <button class="icon-btn" id="fontBtn" aria-label="Aumentar tamaño de texto" aria-pressed="false">A+</button>
+  </header>
+
+  <main>
+    <div id="payFlow" style="display:flex;flex-direction:column;gap:16px">
+      <!-- Visibilidad del estado: progreso -->
+      <section class="section" aria-label="Progreso de la compra">
+        <p class="step-text">Paso 3 de 4: Pago</p>
+        <div class="progress" role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="4"><span></span></div>
+        <p class="order-sum" style="margin-top:8px">Su compra: <strong id="orderItem">Laptop Modelo A</strong> · Total <strong id="orderPrice">S/ 2,450</strong> (incluye envío)</p>
+      </section>
+
+      <!-- Una sola pregunta por pantalla, opciones grandes -->
+      <section class="section" aria-labelledby="t-pay">
+        <h2 id="t-pay" class="big-q" style="display:block">¿Cómo desea pagar?</h2>
+        <div class="options" role="radiogroup" aria-labelledby="t-pay" id="payGroup">
+          <button class="option" role="radio" aria-checked="false" data-v="tarjeta"><span class="ico">💳</span>Tarjeta</button>
+          <button class="option" role="radio" aria-checked="false" data-v="billetera"><span class="ico">📱</span>Billetera digital</button>
+          <button class="option" role="radio" aria-checked="false" data-v="contra"><span class="ico">💵</span>Pago contra entrega</button>
+        </div>
+      </section>
+
+      <!-- Prevención de errores: confirmar dirección -->
+      <section class="section" aria-labelledby="t-addr">
+        <h2 id="t-addr">Entregaremos en:</h2>
+        <p class="address" id="addrText">Av. Los Pinos 123, Santiago de Surco</p>
+        <div class="row">
+          <button class="btn btn-outline" id="addrYes">Sí, es correcta</button>
+          <button class="btn btn-secondary" id="addrEdit">Corregir</button>
+        </div>
+        <div class="field hidden" id="addrForm">
+          <label for="addrInput">Escriba su dirección completa</label>
+          <input id="addrInput" type="text" placeholder="Ej.: Jr. Las Flores 456, Miraflores">
+          <p class="error" id="addrError" role="alert"></p>
+          <button class="btn btn-outline btn-block" id="addrSave" style="margin-top:8px">Guardar dirección</button>
+        </div>
+        <p class="status-ok" id="addrStatus" aria-live="polite"></p>
+      </section>
+
+      <!-- IA / interfaz emergente: asistente de voz -->
+      <section class="section voice-box" aria-labelledby="t-voice">
+        <h2 id="t-voice">¿Prefiere hablar? <span class="ai-badge">🎙️ Asistente de voz (simulación)</span></h2>
+        <div class="voice-row">
+          <button class="mic" id="micPay" aria-label="Hablar con el asistente">🎤</button>
+          <div>
+            <p class="transcript" id="transcript">Toque el micrófono y diga: "tarjeta", "billetera" o "contra entrega".</p>
+          </div>
+        </div>
+        <div class="hidden" id="voiceConfirm" style="margin-top:10px">
+          <p id="voiceQ" style="font-weight:700;margin-bottom:8px"></p>
+          <div class="row">
+            <button class="btn btn-outline" id="voiceYes">Sí, confirmar</button>
+            <button class="btn btn-secondary" id="voiceNo">No, corregir</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-block" id="humanBtn" style="margin-top:12px">📞 Hablar con una persona</button>
+      </section>
+
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="row">
+        <a class="btn btn-secondary" href="comparar.html">Volver</a>
+        <button class="btn btn-accent" id="continueBtn" disabled>Continuar</button>
+      </div>
+    </div>
+
+    <!-- Confirmación explícita (evita pagos duplicados) -->
+    <section class="success hidden" id="success" tabindex="-1">
+      <p style="font-size:2rem">✓</p>
+      <p>¡Compra realizada con éxito!</p>
+      <p style="font-weight:400;color:var(--text)">Pedido N.º <strong>MC-48213</strong><br><span id="successDetail"></span><br>Le enviaremos la confirmación por SMS.</p>
+      <a class="btn btn-accent btn-block" href="index.html" style="margin-top:8px">Volver al inicio</a>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="ico">🏠</span>Inicio</a>
+    <a href="comparar.html"><span class="ico">⚖️</span>Comparar</a>
+    <a href="pago.html" aria-current="page"><span class="ico">🛒</span><span>Carrito <span class="badge-count" id="cartCount">0</span></span></a>
+    <a href="#" data-soon><span class="ico">📦</span>Pedidos</a>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Deshacer</button></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
